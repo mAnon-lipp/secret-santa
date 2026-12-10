@@ -1,92 +1,67 @@
-# BUT3 MMI — Parcours WDI S5 2026
+# Mini-Projet (6h) — Application Web « Secret Santa »
 
-## Sujet de projet : "Ce que le prof ne vous a pas dit !" — Les nouvelles fonctionnalités CSS
+## 1. Contexte & Objectif
 
-**Débusquez-vous des fonctionnalités que même votre prof ne connaît pas encore !?**
+À l'approche des fêtes de fin d'année, vous devez concevoir et développer une Single Page Application (SPA) ludique et interactive permettant d'organiser un **Secret Santa** (Père Noël Secret) entre amis ou collègues sur un seul appareil partagé (mode _Pass & Play_).
 
----
+## 2. Contraintes Techniques
 
-### Contexte
+- **Framework :** React (initialisé avec **Vite**).
+- **Styling (au choix) : Tailwind CSS** (classes utilitaires, configuration du thème personnalisé).
+- **Animations : **GSAP**. _Les transitions CSS simples ne suffisent pas : les animations clés doivent être pilotées par la librairie choisie._
+- **Persistance (Bonus) :** Sauvegarde de la liste et du tirage dans le `localStorage` pour conserver la session en cas de rechargement de la page.
+- **Responsive Design :** L'application doit être utilisable sur mobile et tablette (mode _Pass & Play_).Responsive mobile-first.
 
-CSS évolue vite. Entre les _container queries_, `:has()`, l'imbrication native, les _cascade layers_, `color-mix()`, le _scroll-driven animation_ ou encore l'_anchor positioning_, le langage a beaucoup changé ces trois dernières années — bien plus que ce qui a pu être vu en cours.
+## 3. Cahier des Charges Fonctionnel
 
-Votre mission : **construire une page web de référence** ("cheat sheet" interactive) qui recense les nouvelles fonctionnalités CSS, avec pour chacune :
+### Écran 1 : Accueil (Landing)
 
-- une explication claire (à quoi ça sert, quel problème ça résout),
-- un exemple de code **et** une démonstration visuelle fonctionnelle,
-- un tableau de compatibilité navigateurs,
-- une solution de repli (_fallback_) ou une astuce de _progressive enhancement_ si la fonctionnalité n'est pas supportée partout.
+- Présentation du concept avec une identité visuelle soignée (ambiance festive, hivernale ou décalée).
+- Animation d'entrée (éléments décoratifs, typographie, apparition du contenu).
+- Bouton d'action principal (CTA) permettant d'accéder à la configuration du tirage.
 
----
+### Écran 2 : Saisie des participants
 
-### Travail demandé
+- Champ d'ajout de prénom avec validation :
+- Interdiction d'ajouter un champ vide.
+- Interdiction des doublons (insensible à la casse : _"Lucas"_ = _"lucas"_).
+- Validation possible via la touche `Entrée` ou un bouton dédié.
 
-#### 1. Recherche (veille)
+- Affichage dynamique de la liste des participants avec possibilité de **supprimer** un nom.
+- Animations d'entrée et de sortie lors de l'ajout ou de la suppression d'un participant dans la liste.
+- Blocage du lancement tant qu'il n'y a pas **au moins 3 participants**.
 
-Recensez **au minimum 10 fonctionnalités CSS récentes et méconnues**. Quelques pistes pour démarrer votre veille — à vous de trouver les plus pertinentes et intéressantes :
+### Écran 3 : Tirage & Révélation des combinaisons
 
-Pistes :
+- **Algorithme de tirage :** Aucun participant ne peut s'offrir un cadeau à lui-même.
+- **Parcours de révélation (Anti-Spoiler) :**
+- L'application ne doit **jamais** afficher toutes les paires en clair simultanément par défaut.
+- Chaque participant clique sur son nom, déclenche une animation de révélation (carte qui se retourne, enveloppe qui s'ouvre, machine à sous...) pour découvrir à qui il offre un cadeau, puis referme/valide son tour avant de passer l'appareil au suivant.
 
-- Mise en page : Container Queries (`@container`), Subgrid, `:has()`, `text-wrap: balance`
-- Couleurs & thèmes : `color-mix()`, espaces colorimétriques (`oklch`, `lab`), `light-dark()`
-- Architecture CSS : `@scope`, `@property`
-- Animation & interaction : Scroll-driven animations, `@starting-style`, transitions de vue (View Transitions API),
-- Positionnement : Anchor Positioning (`anchor()`, `position-anchor`), `popover`
-- Unités & fonctions : unités `dvh`/`svh`/`lvh`,
-- Houdini API, canvas in HTML,
-- Condition, fonctions...
+- **Vue Organisateur (Optionnelle / Protégée) :** Un bouton _"Voir le récapitulatif complet"_ protégé par une confirmation (modale _"Êtes-vous sûr ? Attention aux spoilers"_) permettant d'afficher toutes les combinaisons en cas d'oubli.
 
-Pour chaque fonctionnalité, indiquez vos sources (documentation officielle, spec W3C/WHATWG, articles).
+## 4. Livrables Attendus
 
-#### 2. Réalisation de la page web
+**Dépôt Git** (sans `node_modules`) contenant le code source propre, structuré et commenté + Github Pages ou Vercel pour la démonstration en ligne.
 
-La page doit être **codée en HTML / CSS / JS**
+## 5. Barème Indicatif (/20)
 
-1. **Une page d'accueil / sommaire** avec navigation vers chaque fiche fonctionnalité (ancre ou menu).
-2. **Une fiche par fonctionnalité**, structurée ainsi :
-   - Nom de la propriété/fonction CSS et date d'introduction approximative.
-   - Explication en français, claire et synthétique (5–10 lignes).
-   - Un bloc de code (utilisez `<pre><code>`) montrant la syntaxe.
-   - **Une démo live** : la fonctionnalité doit être visible et testée en vrai dans la page (pas juste une capture d'écran).
-   - Un tableau de compatibilité (navigateur / version minimale / support partiel ou total). Vous pouvez vous appuyer sur les données de [Can I Use](https://caniuse.com) ou du [MDN Browser Compatibility Data].
-   - Une note sur le _fallback_ : que se passe-t-il si le navigateur ne supporte pas la fonctionnalité ? Comment sécuriser l'affichage (`@supports`, valeurs de repli, etc.) ?
+| Critère                             | Détails                                                                                                                                 | Points    |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| **Architecture React & Logique JS** | Découpage en composants, gestion des états, validation des formulaires, algorithme de tirage sans auto-attribution.                     | **6 pts** |
+| **Intégration & Architecture CSS**  | Maîtrise de **StyleX** ou **Tailwind CSS**, design responsive (mobile-first conseillé pour le mode _Pass & Play_), cohérence graphique. | **5 pts** |
+| **Animations & Micro-interactions** | Pertinence et fluidité des animations (transitions d'écrans, liste, révélation du tirage) via la lib choisie.                           | **5 pts** |
+| **Expérience Utilisateur (UX)**     | Parcours anti-spoiler fonctionnel, clarté des retours utilisateurs (messages d'erreur, états vides).                                    | **4 pts** |
 
----
+# Cadeau
 
-### Livrables
+[css-wrapped-2026](https://chrome.dev/css-wrapped-2026)
 
-- Le code source complet (dépôt Git : lien à fournir).
-- La page déployée et accessible en ligne (GitHub Pages).
-- Un court README expliquant vos choix techniques et vos éventuelles limites/bugs connus.
+## Installation et démarrage
 
----
+```bash
+npm install
+npm run dev
+```
 
-### Modalités
-
-- **Travail** : individuel ou en binôme.
-- **Durée indicative** : 2 séances de TP + travail personnel.
-- **Format de rendu** : dépôt du lien du repo + lien de la page en ligne sur la plateforme du cours.
-
----
-
-### Grille d'évaluation indicative
-
-Critère
-
-- Pertinence et diversité des fonctionnalités choisies (≥10, variées)
-- Qualité des explications (clarté, justesse technique)
-- Démos fonctionnelles et code exemple propre
-- Tableaux de compatibilité navigateurs (exactitude, sourcing)
-- Gestion des fallbacks / `@supports`
-- Qualité du HTML/CSS (sémantique, responsive, accessibilité)
-- Bonus : filtre/recherche JS, design soigné, originalité
-
-### Pour bien démarrer
-
-- [MDN Web Docs — CSS](https://developer.mozilla.org/fr/docs/Web/CSS)
-- [Can I Use](https://caniuse.com)
-- [Chrome for Developers — nouveautés CSS](https://developer.chrome.com/blog)
-- [web.dev — CSS](https://web.dev/learn/css)
-- Baseline (indicateur de support consolidé multi-navigateurs) sur MDN
-- [State of CSS 2026](https://2026.stateofcss.com/en-US) — pour voir les tendances et l'adoption des nouvelles fonctionnalités.
-- web ...
+Le projet utilise React avec Vite, Tailwind CSS v4 et GSAP. Tailwind est chargé depuis `src/index.css` et GSAP peut être importé avec `import gsap from 'gsap'`.
