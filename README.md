@@ -7,10 +7,10 @@
 ## 2. Contraintes Techniques
 
 - **Framework :** React (initialisé avec **Vite**).
-- **Styling (au choix) :** **StyleX** (architecture atomique, tokens/thèmes) **ou Tailwind CSS** (classes utilitaires, configuration du thème personnalisé).
-- **Animations (au choix) :** **Motion** (`motion/react`), **GSAP** ou **Anime.js**. _Les transitions CSS simples ne suffisent pas : les animations clés doivent être pilotées par la librairie choisie._
+- **Styling (au choix) : Tailwind CSS** (classes utilitaires, configuration du thème personnalisé).
+- **Animations : **GSAP**. _Les transitions CSS simples ne suffisent pas : les animations clés doivent être pilotées par la librairie choisie._
 - **Persistance (Bonus) :** Sauvegarde de la liste et du tirage dans le `localStorage` pour conserver la session en cas de rechargement de la page.
-- **Responsive Design :** L'application doit être utilisable sur mobile et tablette (mode _Pass & Play_).
+- **Responsive Design :** L'application doit être utilisable sur mobile et tablette (mode _Pass & Play_).Responsive mobile-first.
 
 ## 3. Cahier des Charges Fonctionnel
 
@@ -56,3 +56,12 @@
 # Cadeau
 
 [css-wrapped-2026](https://chrome.dev/css-wrapped-2026)
+
+## Installation et démarrage
+
+```bash
+npm install
+npm run dev
+```
+
+Le projet utilise React avec Vite, Tailwind CSS v4 et GSAP. Tailwind est chargé depuis `src/index.css` et GSAP peut être importé avec `import gsap from 'gsap'`.
