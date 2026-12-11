@@ -57,12 +57,22 @@ export function isValidSession(value) {
 }
 
 export function createAssignments(participants) {
-  const recipients = [...participants]
-
-  for (let index = recipients.length - 1; index > 0; index -= 1) {
-    const swapIndex = Math.floor(Math.random() * index)
-    ;[recipients[index], recipients[swapIndex]] = [recipients[swapIndex], recipients[index]]
+  if (participants.length < 2) {
+    throw new RangeError('At least two participants are required to create assignments.')
   }
+  if (new Set(participants.map((participant) => participant.id)).size !== participants.length) {
+    throw new TypeError('Participant IDs must be unique to create assignments.')
+  }
+
+  let recipients
+  do {
+    recipients = [...participants]
+
+    for (let index = recipients.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1))
+      ;[recipients[index], recipients[swapIndex]] = [recipients[swapIndex], recipients[index]]
+    }
+  } while (participants.some((participant, index) => participant.id === recipients[index].id))
 
   return Object.fromEntries(
     participants.map((participant, index) => [participant.id, recipients[index].id]),

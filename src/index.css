@@ -46,16 +46,3 @@
   perspective: 900px;
 }
 
-.gift-card-flip {
-  transform-style: preserve-3d;
-}
-
-.gift-card-face,
-.gift-card-back {
-  backface-visibility: hidden;
-}
-
-.gift-card-back {
-  transform: rotateY(180deg);
-}
-

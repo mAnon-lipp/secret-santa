@@ -2,7 +2,6 @@ import { useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
-import giftBow from '../../assets/gift-bow.svg'
 import { Button } from '../../ui/Button.jsx'
 import { Card } from '../../ui/Card.jsx'
 
@@ -42,19 +41,13 @@ export function GiftRevealCard({
           )
           .fromTo(
             '.gift-tag',
+            { rotateY: 180 },
             {
-              autoAlpha: 0,
-              rotateY: 180,
-              scale: 0.94,
-            },
-            {
-              autoAlpha: 1,
               rotateY: 0,
-              scale: 1,
-              duration: 0.85,
+              duration: 1,
               ease: 'power2.inOut',
             },
-            '-=0.15',
+            '-=0.12',
           )
       })
       return () => media.revert()
@@ -88,28 +81,12 @@ export function GiftRevealCard({
             className="absolute inset-x-0 bottom-[23%] z-10 h-[17%] border-y-4 border-ink bg-candy sm:border-y-[5px]"
           />
 
-          <img
-            alt=""
-            aria-hidden="true"
-            className="absolute -top-12 left-1/2 z-30 h-32 w-28 -translate-x-1/2 object-contain sm:h-36 sm:w-32"
-            src={giftBow}
-          />
-
           <div className="gift-card-stage absolute left-1/2 top-[46%] z-20 w-[76%] -translate-x-1/2 -translate-y-1/2">
-            <div className="gift-tag gift-card-flip relative w-full">
-              <div className="gift-card-back absolute inset-0">
-                <Card className="h-full p-2 candy-stripes" tone="plain">
-                  <div className="grid h-full min-h-32 place-items-center bg-cream px-4 text-center text-ink">
-                    <span aria-hidden="true" className="font-display text-4xl text-candy">
-                      ✦
-                    </span>
-                    <p className="font-display font-bold uppercase tracking-widest">
-                      Un petit secret
-                    </p>
-                  </div>
-                </Card>
+            <div className="gift-tag relative w-full transform-3d">
+              <div className="absolute inset-0 rotate-y-180 backface-hidden">
+                <Card className="grid h-full min-h-32 place-items-center" tone="paper" />
               </div>
-              <Card className="gift-card-face relative w-full px-3 py-5 sm:px-6 sm:py-7">
+              <Card className="relative w-full backface-hidden px-3 py-5 sm:px-6 sm:py-7">
                 <p className="font-display text-sm font-bold uppercase tracking-[0.16em] sm:text-lg sm:tracking-[0.2em]">
                   Tu offres un cadeau à
                 </p>
