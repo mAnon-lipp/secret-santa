@@ -65,3 +65,7 @@ npm run dev
 ```
 
 Le projet utilise React avec Vite, Tailwind CSS v4 et GSAP. Tailwind est chargé depuis `src/index.css` et GSAP peut être importé avec `import gsap from 'gsap'`.
+
+## Déploiement sur GitHub Pages
+
+Le workflow GitHub Actions `.github/workflows/deploy.yml` construit le projet et publie le dossier `dist` à chaque push sur `main`. Dans les paramètres du dépôt, sélectionnez **Settings > Pages > Build and deployment > Source: GitHub Actions**. Le site sera ensuite déployé automatiquement, ou manuellement depuis l'onglet **Actions**.
