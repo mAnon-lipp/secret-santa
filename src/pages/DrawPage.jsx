@@ -14,9 +14,13 @@ export function DrawPage({
   participants,
   revealed,
 }) {
+  const [confirmingId, setConfirmingId] = useState(null)
   const [revealingId, setRevealingId] = useState(null)
   const [warningOpen, setWarningOpen] = useState(false)
   const [summaryOpen, setSummaryOpen] = useState(false)
+  const confirmingParticipant = participants.find(
+    (participant) => participant.id === confirmingId,
+  )
   const revealingParticipant = participants.find(
     (participant) => participant.id === revealingId,
   )
@@ -61,7 +65,7 @@ export function DrawPage({
               <li key={participant.id}>
                 <RevealParticipantCard
                   name={participant.name}
-                  onReveal={() => setRevealingId(participant.id)}
+                  onReveal={() => setConfirmingId(participant.id)}
                   revealed={revealed.includes(participant.id)}
                 />
               </li>
@@ -94,6 +98,20 @@ export function DrawPage({
           recipient={recipient.name}
         />
       )}
+
+      <SpoilerConfirmDialog
+        cancelLabel="Non, ce n’est pas moi"
+        confirmLabel="Oui, c’est moi"
+        onCancel={() => setConfirmingId(null)}
+        onConfirm={() => {
+          setRevealingId(confirmingId)
+          setConfirmingId(null)
+        }}
+        open={Boolean(confirmingParticipant)}
+        title={`Êtes-vous bien ${confirmingParticipant?.name} ?`}
+      >
+        Confirme ton identité avant de découvrir ton cadeau.
+      </SpoilerConfirmDialog>
 
       <SpoilerConfirmDialog
         onCancel={() => setWarningOpen(false)}
