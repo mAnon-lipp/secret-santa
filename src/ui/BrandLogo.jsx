@@ -5,7 +5,7 @@ export function BrandLogo({ className = '' }) {
       className={`block h-auto object-contain ${className}`}
       decoding="async"
       height="1040"
-      src="/secret-santa-logo.png"
+      src={`${import.meta.env.BASE_URL}secret-santa-logo.png`}
       width="1040"
     />
   )
