@@ -1,5 +1,7 @@
 # Mini-Projet (6h) — Application Web « Secret Santa »
 
+https://manon-lipp.github.io/secret-santa/
+
 ## 1. Contexte & Objectif
 
 À l'approche des fêtes de fin d'année, vous devez concevoir et développer une Single Page Application (SPA) ludique et interactive permettant d'organiser un **Secret Santa** (Père Noël Secret) entre amis ou collègues sur un seul appareil partagé (mode _Pass & Play_).
